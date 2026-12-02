@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: kg-va-analytics
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: KGVA_AUTO_SYNC_HOURS
+        value: "24"
+      - key: KGVA_AUTH_USER
+        value: "admin"
+      # Задайте пароль в панели Render (Environment -> KGVA_AUTH_PASS) для защиты доступа
+      - key: KGVA_AUTH_PASS
+        sync: false
